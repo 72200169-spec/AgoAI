@@ -1,0 +1,24 @@
+{
+  "manifest_version": 3,
+  "name": "AgoAI",
+  "version": "1.0.0",
+  "description": "AgoAI — Asistente visual con IA (popup).",
+  "action": {
+    "default_popup": "index.html"
+  },
+  "background": {
+    "service_worker": "sw.js"
+  },
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "tabs",
+    "storage"
+  ],
+  "host_permissions": [
+    "http://localhost:11434/*",
+    "http://127.0.0.1:11434/*",
+    "http://localhost:5000/*",
+    "http://127.0.0.1:5000/*"
+  ]
+}

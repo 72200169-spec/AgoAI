@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="AgoAI: asistente visual con IA para analizar páginas web e imágenes y responder preguntas en lenguaje natural."
+    />
+    <meta property="og:title" content="AgoAI — Asistente visual con IA" />
+    <title>AgoAI — Asistente visual con IA</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="css/styles.css">
+  </head>
+  <body>
+    <header class="header">
+      <div class="container header__inner">
+        <div class="brand">
+          <div class="brand__logo" aria-hidden="true">
+            <svg class="eye" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" role="img">
+              <path
+                d="M2.3 12.2c2.3-5 6.4-8.2 9.7-8.2s7.4 3.2 9.7 8.2c.1.3.1.7 0 1-2.3 5-6.4 8.2-9.7 8.2s-7.4-3.2-9.7-8.2c-.1-.3-.1-.7 0-1Z"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linejoin="round"
+              />
+              <path d="M12 16.2a4.2 4.2 0 1 0 0-8.4 4.2 4.2 0 0 0 0 8.4Z" stroke="currentColor" stroke-width="1.8" />
+              <path d="M12 13.4a1.4 1.4 0 1 0 0-2.8 1.4 1.4 0 0 0 0 2.8Z" fill="currentColor" />
+            </svg>
+          </div>
+          <div class="brand__text">
+            <div class="brand__name">AgoAI</div>
+            <div class="brand__subtitle">Pregúntale a Ago sobre cualquier pantalla o página web</div>
+          </div>
+        </div>
+        <div class="header__meta">
+          <div class="status-pill" title="Estado de conexión">
+            <span class="status-pill__dot" id="healthDot" aria-hidden="true"></span>
+            <span class="status-pill__text" id="healthText">Verificando…</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="container layout">
+      <section class="card">
+        <div class="tabs" role="tablist" aria-label="Modo de análisis">
+          <button class="tab tab--active" id="tabUrl" type="button" role="tab" aria-selected="true">🌐 Analizar URL</button>
+          <button class="tab" id="tabImage" type="button" role="tab" aria-selected="false">📷 Subir imagen</button>
+          <button class="tab" id="tabLive" type="button" role="tab" aria-selected="false">📸 Pestaña Actual</button>
+        </div>
+
+        <div class="panel panel--active" id="panelUrl" role="tabpanel" aria-labelledby="tabUrl">
+          <div class="field-row">
+            <label class="label" for="urlInput">URL</label>
+            <button class="link-btn" id="urlClearBtn" type="button">Limpiar</button>
+          </div>
+          <div class="input-row">
+            <input
+              id="urlInput"
+              class="input input--lg"
+              type="url"
+              placeholder="https://ejemplo.com"
+              autocomplete="off"
+              inputmode="url"
+            />
+          </div>
+          <div class="hint">Tip: usa una URL pública con http/https.</div>
+        </div>
+
+        <div class="panel" id="panelImage" role="tabpanel" aria-labelledby="tabImage">
+          <label class="label" for="imageInput">Imagen</label>
+          <div class="dropzone" id="dropzone" tabindex="0" role="button" aria-label="Zona para arrastrar y soltar">
+            <input id="imageInput" class="dropzone__input" type="file" accept="image/png,image/jpeg,image/webp" />
+            <div class="dropzone__content" id="dropzoneContent">
+              <div class="dropzone__icon" aria-hidden="true">📷</div>
+              <div class="dropzone__title">Arrastra tu captura aquí</div>
+              <div class="dropzone__subtitle">o haz clic para seleccionar · PNG, JPG, WEBP</div>
+            </div>
+            <div class="dropzone__preview" id="imagePreviewWrap">
+              <img id="imagePreview" alt="Vista previa de la imagen seleccionada" />
+              <button class="btn btn--ghost" id="removeImageBtn" type="button">Quitar</button>
+            </div>
+          </div>
+          <div class="hint">Máximo recomendado: 10MB.</div>
+        </div>
+
+        <div class="panel" id="panelLive" role="tabpanel" aria-labelledby="tabLive">
+          <label class="label">Pestaña actual</label>
+          <div class="hint">Ago analizará lo que estás viendo ahora mismo.</div>
+          <div class="actions" style="margin-top: 12px;">
+            <button class="btn btn--secondary" id="liveSelectBtn" type="button">✂️ Seleccionar área</button>
+          </div>
+          <div class="hint" id="liveRegionStatus" style="margin-top: 10px;">Área: automática</div>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="field-row">
+          <label class="label" for="questionInput">Pregunta</label>
+          <div class="counter" id="charCount">0/1000</div>
+        </div>
+        <textarea
+          id="questionInput"
+          class="textarea"
+          rows="4"
+          maxlength="1000"
+          placeholder="¿Qué quieres saber? Ejemplo: ¿Qué productos muestra esta página?"
+        ></textarea>
+
+        <div class="error error--hidden" id="errorBox" role="alert">
+          <span class="error__icon" aria-hidden="true">⚠️</span>
+          <span class="error__text" id="errorText"></span>
+        </div>
+
+        <div class="actions">
+          <button class="btn btn--primary" id="submitBtn" type="button">
+            <span class="btn__label">✨ Preguntarle a Ago</span>
+          </button>
+          <button class="btn btn--secondary" id="clearBtn" type="button">Limpiar</button>
+        </div>
+
+        <div class="loading loading--hidden" id="loadingWrap" aria-live="polite">
+          <div class="spinner" aria-hidden="true"></div>
+          <div class="loading__text">
+            <div class="loading__title">Trabajando…</div>
+            <div class="loading__msg" id="loadingMsg">Ago está analizando...</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="response response--hidden" id="responseBox">
+          <div class="response__header">
+            <div class="avatar" aria-hidden="true">A</div>
+            <div class="response__title">
+              <div class="response__name">Ago</div>
+              <div class="response__meta" id="responseMeta">Respuesta</div>
+            </div>
+            <div class="response__actions">
+              <button class="btn btn--ghost" id="copyBtn" type="button">Copiar</button>
+            </div>
+          </div>
+          <div class="response__body" id="responseText"></div>
+        </div>
+
+        <div class="history">
+          <div class="history__header">
+            <div class="history__title">Historial de sesión</div>
+            <div class="history__sub">Últimas 5 preguntas</div>
+          </div>
+          <div class="history__list" id="historyList"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer__inner">
+        <div class="footer__left">
+          <span class="footer__brand">AgoAI · Impulsado por Claude Vision</span>
+          <span class="footer__sep">·</span>
+          <span class="footer__status"><span id="footerStatus">Ago está listo 🟢</span></span>
+        </div>
+        <div class="footer__right">
+          <span class="footer__remaining" id="footerRemaining">Consultas restantes: —</span>
+        </div>
+      </div>
+    </footer>
+
+    <script src="js/app.js"></script>
+  </body>
+</html>

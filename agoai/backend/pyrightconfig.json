@@ -1,0 +1,15 @@
+{
+  "venvPath": ".",
+  "venv": "venv",
+  "pythonVersion": "3.10",
+  "typeCheckingMode": "basic",
+  "reportMissingImports": true,
+  "reportMissingModuleSource": false,
+  "include": [
+    "."
+  ],
+  "exclude": [
+    "venv",
+    "__pycache__"
+  ]
+}
